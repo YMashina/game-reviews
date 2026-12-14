@@ -9,6 +9,9 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { GamesModule } from './games/games.module.js';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { UsersModule } from './users/users.module.js';
+import { AuthModule } from './auth/auth.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 let AppModule = class AppModule {
 };
@@ -21,6 +24,9 @@ AppModule = __decorate([
                 serviceId: 'backend',
             }),
             GamesModule,
+            PrismaModule,
+            UsersModule,
+            AuthModule,
         ],
         controllers: [AppController],
         providers: [AppService],
