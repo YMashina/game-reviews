@@ -7,13 +7,16 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ConflictException, Injectable } from '@nestjs/common';
+import { ConflictException, Injectable, UnauthorizedException, } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import argon2 from 'argon2';
+import { JwtService } from '@nestjs/jwt';
 let AuthService = class AuthService {
     prisma;
-    constructor(prisma) {
+    jwtService;
+    constructor(prisma, jwtService) {
         this.prisma = prisma;
+        this.jwtService = jwtService;
     }
     async register(dto) {
         const userWithSameEmail = await this.prisma.user.findUnique({
@@ -51,10 +54,35 @@ let AuthService = class AuthService {
             },
         });
     }
+    async login(loginDto) {
+        const userWithSameEmail = await this.prisma.user.findUnique({
+            where: {
+                email: loginDto.email,
+            },
+        });
+        if (!userWithSameEmail) {
+            throw new UnauthorizedException('Invalid credentials');
+        }
+        const passwordCheck = await argon2.verify(userWithSameEmail.passwordHash, loginDto.password);
+        if (passwordCheck) {
+            const userData = {
+                id: userWithSameEmail.id,
+                email: userWithSameEmail.email,
+                role: userWithSameEmail.role,
+                username: userWithSameEmail.username,
+            };
+            const accessToken = await this.jwtService.signAsync({ sub: userWithSameEmail.id });
+            return { user: userData, accessToken };
+        }
+        else {
+            throw new UnauthorizedException('Invalid credentials');
+        }
+    }
 };
 AuthService = __decorate([
     Injectable(),
-    __metadata("design:paramtypes", [PrismaService])
+    __metadata("design:paramtypes", [PrismaService,
+        JwtService])
 ], AuthService);
 export { AuthService };
 //# sourceMappingURL=auth.service.js.map

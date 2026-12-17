@@ -1,11 +1,23 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import argon2 from 'argon2';
+import { LoginDto } from './dto/login.dto.js';
+import { User } from '../generated/prisma/client.js';
+import { JwtService } from '@nestjs/jwt';
+
+type UserData = Pick<User, 'id' | 'username' | 'role' | 'email'>;
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly jwtService: JwtService,
+  ) {}
   async register(dto: RegisterDto) {
     const userWithSameEmail = await this.prisma.user.findUnique({
       where: {
@@ -44,5 +56,33 @@ export class AuthService {
         role: true,
       },
     });
+  }
+  async login(loginDto: LoginDto) {
+    const userWithSameEmail = await this.prisma.user.findUnique({
+      where: {
+        email: loginDto.email,
+      },
+    });
+    if (!userWithSameEmail) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+
+    const passwordCheck = await argon2.verify(
+      userWithSameEmail.passwordHash,
+      loginDto.password,
+    );
+
+    if (passwordCheck) {
+      const userData: UserData = {
+        id: userWithSameEmail.id,
+        email: userWithSameEmail.email,
+        role: userWithSameEmail.role,
+        username: userWithSameEmail.username,
+      };
+      const accessToken = await this.jwtService.signAsync({sub: userWithSameEmail.id});
+      return { user: userData, accessToken };
+    } else {
+      throw new UnauthorizedException('Invalid credentials');
+    }
   }
 }

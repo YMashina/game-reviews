@@ -10,9 +10,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Controller, Post, Body } from '@nestjs/common';
+import { Controller, Post, Body, HttpCode } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
@@ -20,6 +21,9 @@ let AuthController = class AuthController {
     }
     register(body) {
         return this.authService.register(body);
+    }
+    login(body) {
+        return this.authService.login(body);
     }
 };
 __decorate([
@@ -29,6 +33,14 @@ __decorate([
     __metadata("design:paramtypes", [RegisterDto]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "register", null);
+__decorate([
+    HttpCode(200),
+    Post('login'),
+    __param(0, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [LoginDto]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "login", null);
 AuthController = __decorate([
     Controller('auth'),
     __metadata("design:paramtypes", [AuthService])
