@@ -1,1 +1,10 @@
-GET http://localhost:3001/api/users/1
+GET http://localhost:3001/api/users/2
+###
+POST http://localhost:3001/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser4",
+  "email": "test4@example",
+  "password": "12345678"
+}
