@@ -10,10 +10,13 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Controller, Post, Body, HttpCode } from '@nestjs/common';
+import { Controller, Get, Post, Body, HttpCode, Res } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { UseGuards } from '@nestjs/common';
+import { JwtCookieGuard } from './jwt-cookie/jwt-cookie.guard.js';
+import { Req } from '@nestjs/common';
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
@@ -22,8 +25,19 @@ let AuthController = class AuthController {
     register(body) {
         return this.authService.register(body);
     }
-    login(body) {
-        return this.authService.login(body);
+    async login(body, res) {
+        const login = await this.authService.login(body);
+        res.cookie('access_token', login.accessToken, {
+            httpOnly: true,
+            sameSite: 'lax',
+            secure: process.env.NODE_ENV === 'production',
+            maxAge: 15 * 60 * 1000,
+            path: '/',
+        });
+        return login.user;
+    }
+    getMe(req) {
+        return this.authService.getMe(req.user.id);
     }
 };
 __decorate([
@@ -37,10 +51,19 @@ __decorate([
     HttpCode(200),
     Post('login'),
     __param(0, Body()),
+    __param(1, Res({ passthrough: true })),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [LoginDto]),
-    __metadata("design:returntype", void 0)
+    __metadata("design:paramtypes", [LoginDto, Object]),
+    __metadata("design:returntype", Promise)
 ], AuthController.prototype, "login", null);
+__decorate([
+    Get('me'),
+    UseGuards(JwtCookieGuard),
+    __param(0, Req()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "getMe", null);
 AuthController = __decorate([
     Controller('auth'),
     __metadata("design:paramtypes", [AuthService])

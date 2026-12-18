@@ -10,6 +10,7 @@ import { AuthService } from './auth.service.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
+import { JwtCookieGuard } from './jwt-cookie/jwt-cookie.guard.js';
 let AuthModule = class AuthModule {
 };
 AuthModule = __decorate([
@@ -22,13 +23,15 @@ AuthModule = __decorate([
                     signOptions: {
                         expiresIn: '15m',
                         algorithm: 'HS256',
+                        issuer: 'game-reviews-api',
+                        audience: 'game-reviews-web',
                     },
                 }),
                 inject: [ConfigService],
             }),
         ],
         controllers: [AuthController],
-        providers: [AuthService],
+        providers: [AuthService, JwtCookieGuard],
     })
 ], AuthModule);
 export { AuthModule };

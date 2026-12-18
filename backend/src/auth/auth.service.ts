@@ -79,10 +79,28 @@ export class AuthService {
         role: userWithSameEmail.role,
         username: userWithSameEmail.username,
       };
-      const accessToken = await this.jwtService.signAsync({sub: userWithSameEmail.id});
+      const accessToken = await this.jwtService.signAsync({
+        sub: userWithSameEmail.id,
+      });
       return { user: userData, accessToken };
     } else {
       throw new UnauthorizedException('Invalid credentials');
     }
   }
+  getMe(id: number){
+    const userWithSameId = await this.prisma.user.findUnique({
+      where: {
+        id,
+      }, select: {
+        id: true,
+        username: true,
+        role: true,
+        email: true,
+      }
+    });
+    if (!userWithSameId) {
+      throw new UnauthorizedException();
+    }
+    return userWithSameId;
+  };
 }

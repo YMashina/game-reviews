@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
+import cookieParser from 'cookie-parser';
 async function bootstrap() {
     const app = await NestFactory.create(AppModule, {
         instrument: ObserveInstrument,
@@ -11,6 +12,7 @@ async function bootstrap() {
         transform: true,
     }));
     app.setGlobalPrefix('api');
+    app.use(cookieParser());
     await app.listen(3001);
 }
 await bootstrap();

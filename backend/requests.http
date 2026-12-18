@@ -19,3 +19,7 @@ Content-Type: application/json
   "password": "TestPassword123"
 }
 ###
+GET http://localhost:3001/api/auth/me
+###
+# @no-cookie-jar
+GET http://localhost:3001/api/auth/me
