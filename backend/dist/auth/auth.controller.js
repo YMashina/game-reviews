@@ -39,6 +39,9 @@ let AuthController = class AuthController {
     getMe(req) {
         return this.authService.getMe(req.user.id);
     }
+    logout(res) {
+        res.clearCookie('access_token', { path: '/' });
+    }
 };
 __decorate([
     Post('register'),
@@ -64,6 +67,14 @@ __decorate([
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "getMe", null);
+__decorate([
+    Post('logout'),
+    HttpCode(204),
+    __param(0, Res({ passthrough: true })),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "logout", null);
 AuthController = __decorate([
     Controller('auth'),
     __metadata("design:paramtypes", [AuthService])

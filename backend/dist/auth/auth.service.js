@@ -80,7 +80,7 @@ let AuthService = class AuthService {
             throw new UnauthorizedException('Invalid credentials');
         }
     }
-    getMe(id) {
+    async getMe(id) {
         const userWithSameId = await this.prisma.user.findUnique({
             where: {
                 id,

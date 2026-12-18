@@ -20,10 +20,11 @@ export declare class AuthController {
         user: {
             id: number;
         };
-    }): {
+    }): Promise<{
         username: string;
         email: string;
         role: import("../generated/prisma/enums.js").Role;
         id: number;
-    };
+    }>;
+    logout(res: Response): void;
 }

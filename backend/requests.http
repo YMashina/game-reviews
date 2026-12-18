@@ -23,3 +23,10 @@ GET http://localhost:3001/api/auth/me
 ###
 # @no-cookie-jar
 GET http://localhost:3001/api/auth/me
+###
+
+POST http://localhost:3001/api/auth/logout
+
+###
+
+GET http://localhost:3001/api/auth/me

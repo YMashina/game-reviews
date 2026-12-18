@@ -17,11 +17,11 @@ export declare class AuthService {
         user: UserData;
         accessToken: string;
     }>;
-    getMe(id: number): {
+    getMe(id: number): Promise<{
         username: string;
         email: string;
         role: import("../generated/prisma/enums.js").Role;
         id: number;
-    };
+    }>;
 }
 export {};

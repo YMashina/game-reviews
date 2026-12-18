@@ -32,8 +32,13 @@ export class AuthController {
   }
   @Get('me')
   @UseGuards(JwtCookieGuard)
-   getMe(@Req() req: Request & { user: { id: number } }) {
+  getMe(@Req() req: Request & { user: { id: number } }) {
     return this.authService.getMe(req.user.id);
+  }
+  @Post('logout')
+  @HttpCode(204)
+  logout(@Res({ passthrough: true }) res: Response) {
+    res.clearCookie('access_token', { path: '/' });
   }
 }
 
