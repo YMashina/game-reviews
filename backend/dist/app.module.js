@@ -13,6 +13,8 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { OriginGuard } from './auth/origin/origin.guard.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 let AppModule = class AppModule {
 };
@@ -25,7 +27,7 @@ AppModule = __decorate([
                 serviceId: 'backend',
             }),
             ConfigModule.forRoot({
-                isGlobal: true
+                isGlobal: true,
             }),
             GamesModule,
             PrismaModule,
@@ -33,7 +35,13 @@ AppModule = __decorate([
             AuthModule,
         ],
         controllers: [AppController],
-        providers: [AppService],
+        providers: [
+            AppService,
+            {
+                provide: APP_GUARD,
+                useClass: OriginGuard,
+            },
+        ],
     })
 ], AppModule);
 export { AppModule };
