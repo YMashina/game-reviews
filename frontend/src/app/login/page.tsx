@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 import {Alert, Button, PasswordInput, TextInput} from "@mantine/core";
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import {login} from "@/api/auth.api";
 
@@ -11,10 +11,14 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: login,
-    onSuccess: () => router.push('/'),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['me'] });
+      router.push('/');
+    },
     onError: (error) => setError(error.message),
   });
 
@@ -25,7 +29,7 @@ export default function LoginPage() {
   return (
     <div>
       {mutation.isError && (
-        <Alert color="red" title="Search failed">
+        <Alert color="red" title="Login failed">
           {error}
         </Alert>
       )}
@@ -41,7 +45,13 @@ export default function LoginPage() {
         onChange={(event) => setPassword(event.currentTarget.value)}
       />
 
-      <Button onClick={clickLogin} loading={mutation.isPending}>LOGIN</Button>
+      <Button
+        onClick={clickLogin}
+        loading={mutation.isPending}
+        disabled={mutation.isPending || mutation.isSuccess}
+      >
+        LOGIN
+      </Button>
 
     </div>
   );
