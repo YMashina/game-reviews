@@ -1,4 +1,14 @@
-import { Body, Controller, Param, ParseIntPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { JwtCookieGuard } from '../auth/jwt-cookie/jwt-cookie.guard.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
 import { ReviewsService } from './reviews.service.js';
@@ -24,5 +34,14 @@ export class ReviewsController {
     @Req() req: Request & { user: { id: number } },
   ) {
     return await this.reviewsService.updateReview(reviewId, req.user.id, dto);
+  }
+
+  @Delete(':id')
+  @UseGuards(JwtCookieGuard)
+  async deleteReview(
+    @Param('id', ParseIntPipe) reviewId: number,
+    @Req() req: Request & { user: { id: number } },
+  ) {
+    return await this.reviewsService.deleteReview(reviewId, req.user.id);
   }
 }

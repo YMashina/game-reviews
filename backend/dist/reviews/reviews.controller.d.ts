@@ -30,4 +30,9 @@ export declare class ReviewsController {
         authorId: number;
         gameId: number;
     }>;
+    deleteReview(reviewId: number, req: Request & {
+        user: {
+            id: number;
+        };
+    }): Promise<void>;
 }

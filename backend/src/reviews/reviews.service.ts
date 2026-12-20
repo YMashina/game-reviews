@@ -1,4 +1,9 @@
-import { ConflictException, HttpException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  HttpException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { GamesService } from '../games/games.service.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
@@ -35,7 +40,11 @@ export class ReviewsService {
     });
     return createdReview;
   }
-  async updateReview(reviewId: number, authorId:number, reviewDto: UpdateReviewDto) {
+  async updateReview(
+    reviewId: number,
+    authorId: number,
+    reviewDto: UpdateReviewDto,
+  ) {
     const existingReview = await this.prisma.review.findUnique({
       where: { id: reviewId, authorId },
     });
@@ -50,5 +59,20 @@ export class ReviewsService {
       },
     });
     return updatedReview;
+  }
+
+  async deleteReview(
+    reviewId: number,
+    authorId: number,
+  ) {
+    const existingReview = await this.prisma.review.findUnique({
+      where: { id: reviewId, authorId },
+    });
+    if (!existingReview) {
+      throw new NotFoundException();
+    }
+    await this.prisma.review.delete({
+      where: { id: reviewId, authorId },
+    });
   }
 }

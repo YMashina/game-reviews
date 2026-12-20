@@ -24,4 +24,5 @@ export declare class ReviewsService {
         authorId: number;
         gameId: number;
     }>;
+    deleteReview(reviewId: number, authorId: number): Promise<void>;
 }

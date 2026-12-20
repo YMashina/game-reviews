@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { GamesService } from '../games/games.service.js';
 let ReviewsService = class ReviewsService {
@@ -55,6 +55,17 @@ let ReviewsService = class ReviewsService {
             },
         });
         return updatedReview;
+    }
+    async deleteReview(reviewId, authorId) {
+        const existingReview = await this.prisma.review.findUnique({
+            where: { id: reviewId, authorId },
+        });
+        if (!existingReview) {
+            throw new NotFoundException();
+        }
+        await this.prisma.review.delete({
+            where: { id: reviewId, authorId },
+        });
     }
 };
 ReviewsService = __decorate([

@@ -58,3 +58,7 @@ Origin: http://localhost:3000
   "rating": 8,
   "text": "Great game! Ciri sucks :("
 }
+
+###
+DELETE http://localhost:3001/api/reviews/1
+Origin: http://localhost:3000
