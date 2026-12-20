@@ -1,17 +1,16 @@
 import {
   BadRequestException,
   ConflictException,
-  HttpException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { GamesService } from '../games/games.service.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
-import { GameDetails } from '../games/games.types.js';
 import { UpdateReviewDto } from './dto/update-review.dto.js';
 import { ReviewsFilters } from './types/reviews.types.js';
 import decodeCursorInfo from './helpers/decodeCursorInfo.js';
+import type { ReviewInfo } from '../../../shared/types/reviews.types.d.ts';
 
 @Injectable()
 export class ReviewsService {
@@ -115,10 +114,15 @@ export class ReviewsService {
     });
     const hasMore = latestReviews.length > limit;
     const reviewsOnPage = latestReviews.slice(0, limit);
-    const items = await Promise.all(
+    const items: ReviewInfo[] = await Promise.all(
       reviewsOnPage.map(async (review) => {
         const gameInfo = await this.gamesService.getGameById(review.game.apiId);
-        return { ...review, game: { ...review.game, ...gameInfo } };
+        return {
+          ...review,
+          game: { ...review.game, ...gameInfo },
+          createdAt: review.createdAt.toISOString(),
+          updatedAt: review.updatedAt.toISOString(),
+        };
       }),
     );
     const lastReview = reviewsOnPage.at(-1);

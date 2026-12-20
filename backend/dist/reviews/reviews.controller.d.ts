@@ -10,26 +10,26 @@ export declare class ReviewsController {
             id: number;
         };
     }): Promise<{
-        rating: number;
-        text: string;
-        createdAt: Date;
-        updatedAt: Date;
         id: number;
         authorId: number;
+        rating: number;
+        text: string;
         gameId: number;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     updateReview(reviewId: number, dto: UpdateReviewDto, req: Request & {
         user: {
             id: number;
         };
     }): Promise<{
-        rating: number;
-        text: string;
-        createdAt: Date;
-        updatedAt: Date;
         id: number;
         authorId: number;
+        rating: number;
+        text: string;
         gameId: number;
+        createdAt: Date;
+        updatedAt: Date;
     }>;
     deleteReview(reviewId: number, req: Request & {
         user: {
@@ -37,28 +37,7 @@ export declare class ReviewsController {
         };
     }): Promise<void>;
     getReviews(authorId?: number, apiId?: number, limit?: number, cursor?: string): Promise<{
-        items: {
-            game: {
-                apiId: number;
-                title: string;
-                slug: string;
-                coverUrl: string | null;
-                released: string | null;
-                description: string | null;
-                id: number;
-            };
-            author: {
-                id: number;
-                username: string;
-            };
-            rating: number;
-            text: string;
-            createdAt: Date;
-            updatedAt: Date;
-            id: number;
-            authorId: number;
-            gameId: number;
-        }[];
+        items: import("../../../shared/types/reviews.types.js").ReviewInfo[];
         nextCursor: string | null;
     }>;
 }

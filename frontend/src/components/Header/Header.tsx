@@ -5,7 +5,7 @@ const Header = () => {
   return (
     <header className={styles.header}>
       <nav className={styles.nav}>
-        <Link href="/">Home</Link>
+        <Link href="/frontend/public">Home</Link>
         <Link href="/games">Games</Link>
         <Link href="/users/1">Profile</Link>
         <Link href="/login">Login</Link>

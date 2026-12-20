@@ -6,7 +6,9 @@ import {
   ColorSchemeScript,
   mantineHtmlProps,
 } from '@mantine/core';
-import Header from "@/app/components/Header/Header";
+import Header from "@/components/Header/Header";
+import React from "react";
+import QueryProvider from "@/providers/QueryProvider";
 
 export const metadata = {
   title: 'Game Reviews',
@@ -21,14 +23,16 @@ export default function RootLayout({
   return (
     <html lang="en" {...mantineHtmlProps}>
     <head>
-      <ColorSchemeScript/><title>Game Reviews</title>
+      <ColorSchemeScript/>
     </head>
     <body>
     <MantineProvider>
-      <Header/>
-      <main>
-        {children}
-      </main>
+      <QueryProvider>
+        <Header/>
+        <main>
+          {children}
+        </main>
+      </QueryProvider>
     </MantineProvider>
     </body>
     </html>
