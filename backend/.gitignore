@@ -3,3 +3,9 @@
 .env
 
 /generated/prisma
+
+backend/dist/
+*.tsbuildinfo
+
+/dist/
+*.tsbuildinfo
