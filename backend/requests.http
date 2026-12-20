@@ -48,3 +48,13 @@ Origin: http://localhost:3000
   "rating": 9,
   "text": "Great game! Ciri sucks!"
 }
+
+###
+PATCH http://localhost:3001/api/reviews/1
+Content-Type: application/json
+Origin: http://localhost:3000
+
+{
+  "rating": 8,
+  "text": "Great game! Ciri sucks :("
+}
