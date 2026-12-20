@@ -14,7 +14,6 @@ export default function Games() {
     queryFn: () => searchGames(query),
     enabled: query.length >= 2,
   });
-  console.log({data})
 
   return (
     <div>
