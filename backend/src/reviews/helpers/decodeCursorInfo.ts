@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { ReviewsFilters } from '../types/reviews.types.js';
+import type { ReviewsFilters } from '../../../../shared/types/reviews.types.d.ts';
 
 const decodeCursorInfo = (filters: ReviewsFilters) => {
   let cursorData: { createdAt: Date; id: number } | undefined;

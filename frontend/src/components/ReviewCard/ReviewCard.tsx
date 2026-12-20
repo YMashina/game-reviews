@@ -1,22 +1,28 @@
 import styles from './ReviewCard.module.scss';
 import {Badge, Card, Group, Title, Image, Text} from "@mantine/core";
-import {ReviewInfo} from "../../../../shared/types/reviews.types";
+import type {ReviewInfo} from "../../../../shared/types/reviews.types";
+import Link from 'next/link';
 
-const ReviewCard = ({review}: {review: ReviewInfo}) => {
+const ReviewCard = ({review}: { review: ReviewInfo }) => {
   return (
     <Card shadow="sm" padding="lg" withBorder>
-      <Image src={review.game.coverUrl} w={300} />
+      <Image src={review.game.coverUrl} w={300} alt={review.game.title} fit={'contain'}/>
       <Group>
-        <Title order={3}>
-          {review.game.title}
-        </Title>
+        <Link href={`/games/${review.game.apiId}`}>
+          <Title order={3}>
+            {review.game.title}
+          </Title>
+        </Link>
         <Badge>Rating: {review.rating}</Badge>
       </Group>
 
       <Text>{review.text}</Text>
-      <Text>
-        Author: {review.author.username}
-      </Text>
+      <Link href={`/users/${review.author.id}`}>
+        <Text>
+          Author: {review.author.username}
+        </Text>
+      </Link>
+
     </Card>
   );
 }
