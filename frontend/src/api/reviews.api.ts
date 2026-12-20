@@ -1,4 +1,4 @@
-import type {ReviewsFilters, ReviewsResponse} from "../../../shared/types/reviews.types";
+import type {CreateReviewData, ReviewsFilters, ReviewsResponse, ReviewType} from "../../../shared/types/reviews.types";
 import { API_BASE_URL } from './config';
 
 export async function getReviews(
@@ -24,6 +24,28 @@ export async function getReviews(
 
   if (!response.ok) {
     throw new Error('Failed to fetch reviews');
+  }
+
+  return response.json();
+}
+
+export async function createReview(
+  data: CreateReviewData,
+): Promise<ReviewType> {
+  const response = await fetch(
+    `${API_BASE_URL}/reviews`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify(data),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('Create review failed');
   }
 
   return response.json();

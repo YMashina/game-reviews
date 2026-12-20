@@ -28,3 +28,9 @@ export type ReviewsFilters = {
   limit?: number;
   cursor?: string;
 };
+
+export type CreateReviewData = {
+  apiId: number
+  rating: number
+  text: string
+}
