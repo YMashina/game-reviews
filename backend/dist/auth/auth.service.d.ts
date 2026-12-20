@@ -9,19 +9,19 @@ export declare class AuthService {
     private readonly jwtService;
     constructor(prisma: PrismaService, jwtService: JwtService);
     register(dto: RegisterDto): Promise<{
+        id: number;
         username: string;
         role: import("../generated/prisma/enums.js").Role;
-        id: number;
     }>;
     login(loginDto: LoginDto): Promise<{
         user: UserData;
         accessToken: string;
     }>;
     getMe(id: number): Promise<{
+        id: number;
         username: string;
         email: string;
         role: import("../generated/prisma/enums.js").Role;
-        id: number;
     }>;
 }
 export {};

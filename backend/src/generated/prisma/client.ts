@@ -51,3 +51,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Review = Prisma.ReviewModel
+/**
+ * Model Game
+ * 
+ */
+export type Game = Prisma.GameModel

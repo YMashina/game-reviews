@@ -6,25 +6,25 @@ export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
     register(body: RegisterDto): Promise<{
+        id: number;
         username: string;
         role: import("../generated/prisma/enums.js").Role;
-        id: number;
     }>;
     login(body: LoginDto, res: Response): Promise<{
+        id: number;
         username: string;
         email: string;
         role: import("../generated/prisma/enums.js").Role;
-        id: number;
     }>;
     getMe(req: Request & {
         user: {
             id: number;
         };
     }): Promise<{
+        id: number;
         username: string;
         email: string;
         role: import("../generated/prisma/enums.js").Role;
-        id: number;
     }>;
     logout(res: Response): void;
 }

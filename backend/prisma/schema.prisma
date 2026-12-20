@@ -13,11 +13,11 @@ datasource db {
 }
 
 model User {
-  id      Int      @id @default(autoincrement())
-  username String @unique
-  email   String   @unique
-  role    Role     @default(USER)
-  reviews   Review[]
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  role         Role     @default(USER)
+  reviews      Review[]
   passwordHash String
 }
 
@@ -27,12 +27,21 @@ enum Role {
 }
 
 model Review {
-  id      Int      @id @default(autoincrement())
-  authorId Int
-  author User @relation(fields: [authorId], references: [id])
-  rating Float
-  text   String
-  gameId Int
+  id        Int      @id @default(autoincrement())
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id])
+  rating    Float
+  text      String
+  gameId    Int
+  game      Game     @relation(fields: [gameId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@unique([authorId, gameId])
+}
+
+model Game {
+  id      Int      @id @default(autoincrement())
+  apiId   Int      @unique
+  reviews Review[]
 }

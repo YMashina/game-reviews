@@ -7,23 +7,37 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Controller, Get } from '@nestjs/common';
+var __param = (this && this.__param) || function (paramIndex, decorator) {
+    return function (target, key) { decorator(target, key, paramIndex); }
+};
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { GamesService } from './games.service.js';
 let GamesController = class GamesController {
     gamesService;
     constructor(gamesService) {
         this.gamesService = gamesService;
     }
-    getGames() {
-        return this.gamesService.getGames();
+    searchGames(query) {
+        return this.gamesService.searchGames(query);
+    }
+    getGameById(apiId) {
+        return this.gamesService.getGameById(apiId);
     }
 };
 __decorate([
-    Get(),
+    Get('search'),
+    __param(0, Query('query')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
+    __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
-], GamesController.prototype, "getGames", null);
+], GamesController.prototype, "searchGames", null);
+__decorate([
+    Get(':apiId'),
+    __param(0, Param('apiId', ParseIntPipe)),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number]),
+    __metadata("design:returntype", void 0)
+], GamesController.prototype, "getGameById", null);
 GamesController = __decorate([
     Controller('games'),
     __metadata("design:paramtypes", [GamesService])

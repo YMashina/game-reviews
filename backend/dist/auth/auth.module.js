@@ -32,6 +32,7 @@ AuthModule = __decorate([
         ],
         controllers: [AuthController],
         providers: [AuthService, JwtCookieGuard],
+        exports: [JwtModule, JwtCookieGuard],
     })
 ], AuthModule);
 export { AuthModule };

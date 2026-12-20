@@ -36,5 +36,8 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get review(): Prisma.ReviewDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    get game(): Prisma.GameDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;

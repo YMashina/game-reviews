@@ -15,6 +15,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { OriginGuard } from './auth/origin/origin.guard.js';
+import { ReviewsModule } from './reviews/reviews.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 let AppModule = class AppModule {
 };
@@ -33,6 +34,7 @@ AppModule = __decorate([
             PrismaModule,
             UsersModule,
             AuthModule,
+            ReviewsModule,
         ],
         controllers: [AppController],
         providers: [

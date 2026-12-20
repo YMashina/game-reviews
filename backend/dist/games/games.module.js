@@ -12,7 +12,8 @@ let GamesModule = class GamesModule {
 GamesModule = __decorate([
     Module({
         controllers: [GamesController],
-        providers: [GamesService]
+        providers: [GamesService],
+        exports: [GamesService],
     })
 ], GamesModule);
 export { GamesModule };

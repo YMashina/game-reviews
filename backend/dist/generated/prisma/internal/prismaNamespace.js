@@ -25,7 +25,8 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
-    Review: 'Review'
+    Review: 'Review',
+    Game: 'Game'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -48,6 +49,10 @@ export const ReviewScalarFieldEnum = {
     gameId: 'gameId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
+};
+export const GameScalarFieldEnum = {
+    id: 'id',
+    apiId: 'apiId'
 };
 export const SortOrder = {
     asc: 'asc',

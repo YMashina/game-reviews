@@ -162,6 +162,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export declare const ModelName: {
     readonly User: "User";
     readonly Review: "Review";
+    readonly Game: "Game";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils.Fn<{
@@ -174,7 +175,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "user" | "review";
+        modelProps: "user" | "review" | "game";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -326,6 +327,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        Game: {
+            payload: Prisma.$GamePayload<ExtArgs>;
+            fields: Prisma.GameFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.GameFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.GameFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                findFirst: {
+                    args: Prisma.GameFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.GameFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                findMany: {
+                    args: Prisma.GameFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[];
+                };
+                create: {
+                    args: Prisma.GameCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                createMany: {
+                    args: Prisma.GameCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.GameCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[];
+                };
+                delete: {
+                    args: Prisma.GameDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                update: {
+                    args: Prisma.GameUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                deleteMany: {
+                    args: Prisma.GameDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.GameUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.GameUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>[];
+                };
+                upsert: {
+                    args: Prisma.GameUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$GamePayload>;
+                };
+                aggregate: {
+                    args: Prisma.GameAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateGame>;
+                };
+                groupBy: {
+                    args: Prisma.GameGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.GameGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.GameCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.GameCountAggregateOutputType> | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -375,6 +450,11 @@ export declare const ReviewScalarFieldEnum: {
     readonly updatedAt: "updatedAt";
 };
 export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum];
+export declare const GameScalarFieldEnum: {
+    readonly id: "id";
+    readonly apiId: "apiId";
+};
+export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
@@ -425,6 +505,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
     user?: Prisma.UserOmit;
     review?: Prisma.ReviewOmit;
+    game?: Prisma.GameOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';
 export type LogDefinition = {

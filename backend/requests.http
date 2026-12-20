@@ -31,3 +31,20 @@ POST http://localhost:3001/api/auth/logout
 ###
 
 GET http://localhost:3001/api/auth/me
+
+###
+
+GET http://localhost:3001/api/games/search?query=witcher
+###
+GET http://localhost:3001/api/games/3328
+
+###
+POST http://localhost:3001/api/reviews
+Content-Type: application/json
+Origin: http://localhost:3000
+
+{
+  "apiId": 3328,
+  "rating": 9,
+  "text": "Great game! Ciri sucks!"
+}

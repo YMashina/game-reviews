@@ -4,3 +4,4 @@ export * as $Enums from './enums.js';
 export * from './enums.js';
 export type User = Prisma.UserModel;
 export type Review = Prisma.ReviewModel;
+export type Game = Prisma.GameModel;

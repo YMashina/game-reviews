@@ -24,5 +24,6 @@ import { JwtCookieGuard } from './jwt-cookie/jwt-cookie.guard.js';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtCookieGuard],
+  exports: [JwtModule, JwtCookieGuard],
 })
 export class AuthModule {}
