@@ -1,10 +1,15 @@
-import {Button, Title} from '@mantine/core';
+import {Group} from '@mantine/core';
+import {getReviews} from "@/api/reviews.api";
+import ReviewCard from "@/components/ReviewCard/ReviewCard";
 
-export default function Home() {
+export default async function Home() {
+  const reviews = await getReviews();
   return (
-    <div>
-      <Title>Game Reviews</Title>
-      <Button>Explore games</Button>
-    </div>
+    <Group>
+      {reviews.items.map((review) =>
+        (
+          <ReviewCard key={review.id} review={review}/>
+        ))}
+    </Group>
   );
 }

@@ -16,3 +16,15 @@ export type ReviewInfo = ReviewType & {
     username: string
   }
 }
+
+export type ReviewsResponse = {
+  items: ReviewInfo[];
+  nextCursor: string;
+}
+
+export type ReviewsFilters = {
+  authorId?: number;
+  apiId?: number;
+  limit?: number;
+  cursor?: string;
+};

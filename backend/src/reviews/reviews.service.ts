@@ -8,9 +8,8 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { GamesService } from '../games/games.service.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
 import { UpdateReviewDto } from './dto/update-review.dto.js';
-import { ReviewsFilters } from './types/reviews.types.js';
 import decodeCursorInfo from './helpers/decodeCursorInfo.js';
-import type { ReviewInfo } from '../../../shared/types/reviews.types.d.ts';
+import type { ReviewInfo, ReviewsFilters } from '../../../shared/types/reviews.types.d.ts';
 
 @Injectable()
 export class ReviewsService {
