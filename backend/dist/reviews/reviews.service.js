@@ -7,9 +7,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { ConflictException, Injectable, NotFoundException, } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException, } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { GamesService } from '../games/games.service.js';
+import decodeCursorInfo from './helpers/decodeCursorInfo.js';
 let ReviewsService = class ReviewsService {
     prisma;
     gamesService;
@@ -66,6 +67,53 @@ let ReviewsService = class ReviewsService {
         await this.prisma.review.delete({
             where: { id: reviewId, authorId },
         });
+    }
+    async getReviews(filters = {}) {
+        const limit = filters.limit ?? 10;
+        if (!Number.isInteger(limit) || limit < 1 || limit > 30) {
+            throw new BadRequestException('Invalid limit. Must be a number between 1 and 30.');
+        }
+        const cursorData = decodeCursorInfo(filters);
+        const latestReviews = await this.prisma.review.findMany({
+            orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+            take: limit + 1,
+            include: {
+                author: {
+                    select: {
+                        id: true,
+                        username: true,
+                    },
+                },
+                game: true,
+            },
+            where: {
+                authorId: filters.authorId,
+                game: filters.apiId !== undefined ? { apiId: filters.apiId } : undefined,
+                OR: cursorData
+                    ? [
+                        { createdAt: { lt: cursorData.createdAt } },
+                        {
+                            createdAt: cursorData.createdAt,
+                            id: { lt: cursorData.id },
+                        },
+                    ]
+                    : undefined,
+            },
+        });
+        const hasMore = latestReviews.length > limit;
+        const reviewsOnPage = latestReviews.slice(0, limit);
+        const items = await Promise.all(reviewsOnPage.map(async (review) => {
+            const gameInfo = await this.gamesService.getGameById(review.game.apiId);
+            return { ...review, game: { ...review.game, ...gameInfo } };
+        }));
+        const lastReview = reviewsOnPage.at(-1);
+        const nextCursor = hasMore && lastReview
+            ? Buffer.from(JSON.stringify({
+                createdAt: lastReview.createdAt,
+                id: lastReview.id,
+            })).toString('base64url')
+            : null;
+        return { items, nextCursor: nextCursor };
     }
 };
 ReviewsService = __decorate([

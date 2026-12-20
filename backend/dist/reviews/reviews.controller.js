@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Delete, Param, ParseIntPipe, Patch, Post, Req, UseGuards, } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, Req, UseGuards, } from '@nestjs/common';
 import { JwtCookieGuard } from '../auth/jwt-cookie/jwt-cookie.guard.js';
 import { CreateReviewDto } from './dto/create-review.dto.js';
 import { ReviewsService } from './reviews.service.js';
@@ -28,6 +28,9 @@ let ReviewsController = class ReviewsController {
     }
     async deleteReview(reviewId, req) {
         return await this.reviewsService.deleteReview(reviewId, req.user.id);
+    }
+    getReviews(authorId, apiId, limit, cursor) {
+        return this.reviewsService.getReviews({ authorId, apiId, limit, cursor });
     }
 };
 __decorate([
@@ -58,6 +61,16 @@ __decorate([
     __metadata("design:paramtypes", [Number, Object]),
     __metadata("design:returntype", Promise)
 ], ReviewsController.prototype, "deleteReview", null);
+__decorate([
+    Get(),
+    __param(0, Query('authorId', new ParseIntPipe({ optional: true }))),
+    __param(1, Query('apiId', new ParseIntPipe({ optional: true }))),
+    __param(2, Query('limit', new ParseIntPipe({ optional: true }))),
+    __param(3, Query('cursor')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Number, Number, Number, String]),
+    __metadata("design:returntype", void 0)
+], ReviewsController.prototype, "getReviews", null);
 ReviewsController = __decorate([
     Controller('reviews'),
     __metadata("design:paramtypes", [ReviewsService])

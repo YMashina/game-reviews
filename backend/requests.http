@@ -34,7 +34,7 @@ GET http://localhost:3001/api/auth/me
 
 ###
 
-GET http://localhost:3001/api/games/search?query=witcher
+GET http://localhost:3001/api/games/search?query=skyrim
 ###
 GET http://localhost:3001/api/games/3328
 
@@ -50,6 +50,38 @@ Origin: http://localhost:3000
 }
 
 ###
+POST http://localhost:3001/api/reviews
+Content-Type: application/json
+Origin: http://localhost:3000
+
+{
+  "apiId": 12447,
+  "rating": 9,
+  "text": "I love Todd Howard"
+}
+
+###
+POST http://localhost:3001/api/reviews
+Content-Type: application/json
+Origin: http://localhost:3000
+
+{
+  "apiId": 42180,
+  "rating": 9,
+  "text": "Bying skyrim never gets old"
+}
+###
+POST http://localhost:3001/api/reviews
+Content-Type: application/json
+Origin: http://localhost:3000
+
+{
+  "apiId": 4,
+  "rating": 9,
+  "text": "Best game"
+}
+
+###
 PATCH http://localhost:3001/api/reviews/1
 Content-Type: application/json
 Origin: http://localhost:3000
@@ -62,3 +94,27 @@ Origin: http://localhost:3000
 ###
 DELETE http://localhost:3001/api/reviews/1
 Origin: http://localhost:3000
+
+###
+GET http://localhost:3001/api/reviews
+Origin: http://localhost:3000
+
+###
+GET http://localhost:3001/api/reviews
+
+###
+GET http://localhost:3001/api/reviews?authorId=2
+
+###
+GET http://localhost:3001/api/reviews?apiId=3328
+
+###
+GET http://localhost:3001/api/reviews?authorId=abc
+
+###
+
+GET http://localhost:3001/api/reviews?limit=10
+
+###
+
+GET http://localhost:3001/api/reviews?limit=10&cursor=eyJjcmVhdGVkQXQiOiIyMDI2LTEyLTIwVDAxOjQ2OjU1LjQ0M1oiLCJpZCI6Nn0
