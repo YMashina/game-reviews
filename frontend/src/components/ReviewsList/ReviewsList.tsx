@@ -3,8 +3,9 @@
 import type {ReviewsFilters, ReviewsResponse} from "../../../../shared/types/reviews.types";
 import {useInfiniteQuery} from "@tanstack/react-query";
 import {getReviews} from "@/api/reviews.api";
-import {Button, List, ListItem} from "@mantine/core";
+import {Button, Grid, List, ListItem, SegmentedControl} from "@mantine/core";
 import ReviewCard from "@/components/ReviewCard/ReviewCard";
+import {useReviewViewStore} from "@/stores/reviewView.store";
 
 type Props = {
   initialData: ReviewsResponse;
@@ -12,6 +13,8 @@ type Props = {
 };
 
 const ReviewsList = ({initialData, filters}: Props) => {
+  const mode = useReviewViewStore(state => state.mode);
+  const setMode = useReviewViewStore(state => state.setMode);
   const {data, fetchNextPage, hasNextPage, isFetchingNextPage} =
     useInfiniteQuery({
       queryKey: ['reviews', filters],
@@ -33,15 +36,39 @@ const ReviewsList = ({initialData, filters}: Props) => {
       },
     });
   const reviews = data.pages.flatMap(page => page.items);
-  return <List>{reviews.map((review) => (
-    <ListItem key={review.id}>
-      <ReviewCard review={review}/>
-    </ListItem>
-  ))}
-    {hasNextPage &&
-        <Button loading={isFetchingNextPage} onClick={() => fetchNextPage()}>Load more</Button>
-    }
-  </List>;
+
+  return (<>
+    <SegmentedControl
+      value={mode}
+      onChange={(value) => setMode(value as 'grid' | 'list')}
+      data={[
+        {label: 'Grid', value: 'grid'},
+        {label: 'List', value: 'list'},
+      ]}
+    />
+    {mode === 'list' &&
+        <List>{reviews.map((review) => (
+          <ListItem key={review.id}>
+            <ReviewCard review={review}/>
+          </ListItem>
+        ))}
+          {hasNextPage &&
+              <Button loading={isFetchingNextPage} onClick={() => fetchNextPage()}>Load more</Button>
+          }
+        </List>}
+    {mode === 'grid' &&
+        <Grid>{reviews.map((review) => (
+          <div key={review.id}>
+            <ReviewCard review={review}/>
+          </div>
+        ))}
+          {hasNextPage &&
+              <Button loading={isFetchingNextPage} onClick={() => fetchNextPage()}>Load more</Button>
+          }
+        </Grid>}
+
+  </>);
+
 }
 
 export default ReviewsList;
