@@ -3,6 +3,7 @@ import {getReviews} from "@/api/reviews.api";
 import {Group, Title, List, Text, ListItem} from "@mantine/core";
 import ReviewCard from "@/components/ReviewCard/ReviewCard";
 import {notFound} from "next/navigation";
+import ReviewsList from "@/components/ReviewsList/ReviewsList";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -24,11 +25,10 @@ export default async function UserPage({params}: Props) {
     <Text>{userInfo.username + '\'s reviews:'}</Text>
     <List>
 
-      {reviews.items.map((review) =>
-        (<ListItem key={review.id}>
-            <ReviewCard review={review}/>
-          </ListItem>
-        ))}
+      <ReviewsList
+        initialData={reviews}
+        filters={{ authorId: userId }}
+      />
     </List>
   </div>;
 

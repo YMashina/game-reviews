@@ -1,6 +1,6 @@
-import {Group, List, ListItem} from '@mantine/core';
+import { List} from '@mantine/core';
 import {getReviews} from "@/api/reviews.api";
-import ReviewCard from "@/components/ReviewCard/ReviewCard";
+import ReviewsList from "@/components/ReviewsList/ReviewsList";
 
 export default async function Home() {
   const reviews = await getReviews();
@@ -8,11 +8,7 @@ export default async function Home() {
     <div>
       <div>Latest reviews</div>
       <List>
-        {reviews.items.map((review) =>
-          (
-            <ListItem key={review.id}> <ReviewCard review={review}/></ListItem>
-
-          ))}
+        <ReviewsList initialData={reviews} />
       </List>
     </div>
   );
