@@ -2,7 +2,7 @@
 
 import {useDisclosure} from '@mantine/hooks';
 import {Modal, Button, TextInput, NumberInput, Textarea, Alert} from '@mantine/core';
-import {useMutation, useQuery} from "@tanstack/react-query";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {createReview} from "@/api/reviews.api";
 import {useState} from "react";
 import {useRouter} from "next/navigation";
@@ -13,6 +13,7 @@ const CreateReviewForm = ({ apiId }: { apiId: number }) => {
   const [rating, setRating] = useState(1);
   const [review, setReview] = useState('');
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { data: user } = useQuery({
     queryKey: ['me'],
     queryFn: getMe,
@@ -20,10 +21,11 @@ const CreateReviewForm = ({ apiId }: { apiId: number }) => {
 
   const mutationCreateReview = useMutation({
     mutationFn: createReview,
-    onSuccess: () => {
+    onSuccess: async () => {
       close();
       setRating(1);
       setReview('');
+      await queryClient.invalidateQueries({ queryKey: ['reviews'] });
       router.refresh();
     },
   });
@@ -38,7 +40,6 @@ const CreateReviewForm = ({ apiId }: { apiId: number }) => {
 
   return (
     <>
-
       <Modal opened={opened} onClose={close} title="Create review">
         {mutationCreateReview.isError && (
           <Alert color="red" title="Posting review failed">
@@ -72,7 +73,7 @@ const CreateReviewForm = ({ apiId }: { apiId: number }) => {
 
       </Modal>
 
-      <Button variant="default" onClick={open} w={300} h={150}>
+      <Button onClick={open} w={300} h={150}>
         Create a review
       </Button>
     </>

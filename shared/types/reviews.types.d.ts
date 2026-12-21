@@ -34,3 +34,8 @@ export type CreateReviewData = {
   rating: number
   text: string
 }
+
+export type UpdateReviewData = {
+  rating?: number;
+  text?: string;
+};

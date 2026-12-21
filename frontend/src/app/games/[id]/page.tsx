@@ -3,6 +3,9 @@ import ReviewCard from "@/components/ReviewCard/ReviewCard";
 import {getGameById} from "@/api/games.api";
 import {getReviews} from "@/api/reviews.api";
 import CreateReviewForm from "@/components/CreateReviewForm/CreateReviewForm";
+import UpdateReviewForm from "@/components/UpdateReviewForm/UpdateReviewForm";
+import DeleteReview from "@/components/DeleteReview/DeleteReview";
+import GameReviewActions from "@/components/GameReviewActions/GameReviewActions";
 
 export default async function GamePage({
                                          params,
@@ -22,7 +25,7 @@ export default async function GamePage({
             <Title order={3}>{gameInfo.title}</Title>
             <Text>{gameInfo.description}</Text>
           </Group>
-          <CreateReviewForm apiId={apiId}/>
+          <GameReviewActions apiId={apiId}/>
         </Card>
 
         {reviews.items.map((review) =>
