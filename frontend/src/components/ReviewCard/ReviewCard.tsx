@@ -34,9 +34,9 @@ const ReviewCard = ({review}: { review: ReviewInfo }) => {
           minute: '2-digit',
         })}
       </Text>
-      {!review.updatedAt &&
+      {review.updatedAt &&
           <Text size="sm" c="dimmed">
-              Created: {new Date(review.updatedAt).toLocaleString('en-GB', {
+              Updated: {new Date(review.updatedAt).toLocaleString('en-GB', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
