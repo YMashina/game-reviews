@@ -25,6 +25,12 @@ const ReviewCard = ({review}: { review: ReviewInfo }) => {
           Author: {review.author.username}
         </Text>
       </Link>
+      <Text>
+        Created: {review.createdAt}
+      </Text>
+      {!review.updatedAt && <Text>
+          Updated: {review.updatedAt}
+      </Text>}
 
     </Card>
   );
