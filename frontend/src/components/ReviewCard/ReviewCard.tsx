@@ -6,10 +6,10 @@ import DeleteReview from "@/components/DeleteReview/DeleteReview";
 
 const ReviewCard = ({review}: { review: ReviewInfo }) => {
   return (
-    <Card shadow="sm" padding="lg" withBorder>
+    <Card shadow="sm" padding="lg" withBorder maw={'300'}>
       <UpdateReviewForm authorId={review.authorId} reviewId={review.id} reviewToUpdate={review}/>
       <DeleteReview reviewId={review.id} authorId={review.authorId}/>
-      <Image src={review.game.coverUrl} w={300} alt={review.game.title} fit={'contain'}/>
+      <Image src={review.game.coverUrl}  w="100%" h={200} alt={review.game.title} fit={'contain'}/>
       <Group>
         <Link href={`/games/${review.game.apiId}`}>
           <Title order={3}>
@@ -19,7 +19,7 @@ const ReviewCard = ({review}: { review: ReviewInfo }) => {
         <Badge>Rating: {review.rating}</Badge>
       </Group>
 
-      <Text>{review.text}</Text>
+      <Text style={{ overflowWrap: 'anywhere' }}>{review.text}</Text>
       <Link href={`/users/${review.author.id}`}>
         <Text>
           Author: {review.author.username}
