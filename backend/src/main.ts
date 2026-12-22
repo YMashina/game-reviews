@@ -16,6 +16,6 @@ async function bootstrap() {
   );
   app.setGlobalPrefix('api');
   app.use(cookieParser());
-  await app.listen(3001);
+  await app.listen(Number(process.env.PORT ?? 3001), '0.0.0.0');
 }
 await bootstrap();

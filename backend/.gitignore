@@ -9,3 +9,9 @@ backend/dist/
 
 /dist/
 *.tsbuildinfo
+
+/node_modules/
+/src/generated/prisma/
+/dist/
+.env
+*.tsbuildinfo

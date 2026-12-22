@@ -1,4 +1,3 @@
-import styles from './ReviewCard.module.scss';
 import {Badge, Card, Group, Title, Image, Text} from "@mantine/core";
 import type {ReviewInfo} from "../../../../shared/types/reviews.types";
 import Link from 'next/link';
