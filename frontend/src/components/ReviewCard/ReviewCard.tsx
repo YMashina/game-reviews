@@ -25,12 +25,25 @@ const ReviewCard = ({review}: { review: ReviewInfo }) => {
           Author: {review.author.username}
         </Text>
       </Link>
-      <Text>
-        Created: {review.createdAt}
+      <Text size="sm" c="dimmed">
+        Created: {new Date(review.createdAt).toLocaleString('en-GB', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        })}
       </Text>
-      {!review.updatedAt && <Text>
-          Updated: {review.updatedAt}
-      </Text>}
+      {!review.updatedAt &&
+          <Text size="sm" c="dimmed">
+              Created: {new Date(review.updatedAt).toLocaleString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
+          </Text>}
 
     </Card>
   );
