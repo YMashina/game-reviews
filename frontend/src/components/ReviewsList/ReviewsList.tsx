@@ -37,18 +37,15 @@ const ReviewsList = ({initialData, filters}: Props) => {
     });
   const reviews = data.pages.flatMap(page => page.items);
 
-  return (<>
-    <div>
-      <SegmentedControl
-        value={mode}
-        onChange={(value) => setMode(value as 'grid' | 'list')}
-        data={[
-          {label: 'Grid', value: 'grid'},
-          {label: 'List', value: 'list'},
-        ]}
-      />
-    </div>
-
+  return (<div>
+    <SegmentedControl
+      value={mode}
+      onChange={(value) => setMode(value as 'grid' | 'list')}
+      data={[
+        {label: 'Grid', value: 'grid'},
+        {label: 'List', value: 'list'},
+      ]}
+    />
     {mode === 'list' &&
         <List>{reviews.map((review) => (
           <ListItem key={review.id}>
@@ -70,7 +67,7 @@ const ReviewsList = ({initialData, filters}: Props) => {
           }
         </Grid>}
 
-  </>);
+  </div>);
 
 }
 
